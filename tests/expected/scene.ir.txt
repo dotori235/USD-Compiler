@@ -1,0 +1,8 @@
+Stage defaultPrim=/World
+  def Xform /World
+    def Sphere /World/Ball
+      color3f displayColor = (0, 0, 1) [reference: ball.usda]
+      double radius = 3.0 [local: scene.usda]
+      token visibility = "invisible" [subLayer: base.usda]
+      rel material:binding = </World/Mat> [local: scene.usda]
+    def Material /World/Mat

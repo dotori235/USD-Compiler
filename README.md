@@ -23,10 +23,10 @@ Strength order follows the submitted miniUSD proposal: **local > selected varian
 | Part | Scope | Owner | State |
 | --- | --- | --- | --- |
 | Part 1 — Syntax & integration | tokens, lexer, parser, AST, errors, writer, CLI, `run.sh` | Esha Saqib | Initial implementation done |
-| Part 2 — Semantics & composition | type table, semantic analysis, composition, IR | Park Dohyun | Not started |
+| Part 2 — Semantics & composition | type table, semantic analysis, composition, IR | Park Dohyun | Must scope implemented, 15 tests |
 
-Until Part 2 lands, `--phase sema`, `--phase ir` and `--phase flatten` cannot complete for valid input.
-Lexical and syntax errors are still reported in those phases.
+All five phases run on `examples/scene.usda`. `--phase ir` still prints the Stage as JSON; a readable IR
+with provenance (`compose.format_stage`) is ready and waits for agreement on the CLI change.
 
 ## Requirements
 
@@ -39,8 +39,8 @@ Run from the repository root:
 ```sh
 ./run.sh --phase lex   examples/scene.usda
 ./run.sh --phase parse examples/scene.usda
-./run.sh --phase sema  examples/scene.usda   # needs Part 2
-./run.sh --phase ir    examples/scene.usda   # needs Part 2
+./run.sh --phase sema  examples/scene.usda
+./run.sh --phase ir    examples/scene.usda
 ./run.sh --phase flatten examples/scene.usda -o flat.usda   # optional backend
 echo $?
 ```
