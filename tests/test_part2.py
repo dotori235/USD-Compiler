@@ -157,6 +157,14 @@ class CompositionTests(unittest.TestCase):
                           'r.usda': H + 'def S "P" { variantSet "v" = { "a" { double x = 1 } "b" { double x = 2 } } }'})
         self.assertEqual(stage.root_prims[0].props['x'].value.data, 2.0)
 
+    def test_several_variant_sets_follow_variantSets_order(self):
+        sets = ('variantSet "a" = { "x" { double r = 1 } } '
+                'variantSet "b" = { "y" { double r = 2 double q = 3 } }')
+        stage = stage_of({'scene.usda': H + 'def S "P" ( variants = { string a = "x" string b = "y" } '
+                                            'prepend variantSets = ["b", "a"] ) { ' + sets + ' }'})
+        props = stage.root_prims[0].props
+        self.assertEqual((props['r'].value.data, props['q'].value.data), (2.0, 3.0))  # b listed first wins
+
     def test_ir_errors(self):
         cases = [
             ('CMP001', {'scene.usda': H + '( subLayers = [@./missing.usda@] )'}, '2:16'),
@@ -170,6 +178,8 @@ class CompositionTests(unittest.TestCase):
                         'r.usda': H + 'def S "P" { double r = 2 }'}, '2:43'),
             ('CMP007', {'scene.usda': H + 'def S "P" ( references = @r.usda@ ) {}',
                         'r.usda': H + 'def S "P" {}'}, '2:26'),
+            ('CMP007', {'scene.usda': H + 'def S "P" ( variants = { string a = "x" string b = "y" } ) '
+                                          '{ variantSet "a" = { "x" {} } variantSet "b" = { "y" {} } }'}, '2:33'),
         ]
         for code, files, where in cases:
             with self.subTest(code=code):

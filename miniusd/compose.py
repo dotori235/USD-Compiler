@@ -110,7 +110,13 @@ class Composer:
         """ComposedPrims for each selected variant body, strongest first."""
         selections = find_meta(spec.meta, 'variants') or []
         order = find_meta(spec.meta, 'variantSets') or []
-        selections = sorted(selections, key=lambda s: order.index(s.name) if s.name in order else len(order))
+        if len(selections) > 1:
+            # with several selections, variantSets decides which variant is stronger
+            for selection in selections:
+                if selection.name not in order:
+                    fail('CMP007', selection.location,
+                         f'variantSet {selection.name!r} is not listed in variantSets, so its strength is ambiguous')
+            selections = sorted(selections, key=lambda s: order.index(s.name))
         result = []
         for selection in selections:
             vset, owner_path = self.find_variant_set(spec, selection.name, reference, ref_layer)
