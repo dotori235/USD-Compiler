@@ -33,6 +33,6 @@ Tests: `tests/test_part2.py` (`test_sema_errors`, `test_ir_errors`). SEM codes a
 | CMP004 | Variant set or variant not found when the set comes from a referenced prim | selection `"z"` for a set with only `"a"` |
 | CMP005 | Composition cycle | `a.usda` sublayers `scene.usda`, which sublayers `a.usda` |
 | CMP006 | Same property composed with incompatible types | `int r` over a referenced `double r` |
-| CMP007 | Reference without a target path and no defaultPrim in the referenced file | `references = @r.usda@` |
+| CMP007 | Reference without a target path and no defaultPrim in the referenced file; or several variant selections on one prim without a `variantSets` order | `references = @r.usda@`; `variants = { string a = "x" string b = "y" }` with no `variantSets` |
 
 SEM006 (unsupported type) is not raised: the lexer/parser already reject unknown type names (PAR001).
