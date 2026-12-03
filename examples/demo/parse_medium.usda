@@ -1,0 +1,13 @@
+#usda 1.0
+def Xform "World" {
+  def Sphere "Ball" (
+    variants = { string size = "large" }
+    prepend variantSets = "size"
+  ) {
+    variantSet "size" = {
+      "small" { double radius = 0.5 }
+      "large" { double radius = 4.0 }
+    }
+  }
+  def Xform "Group" { def Cube "Box" { } }
+}

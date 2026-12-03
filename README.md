@@ -48,6 +48,11 @@ echo $?
 Exit codes: `0` valid input, `2` invalid source or missing input/dependency, `1` unexpected compiler failure.
 Diagnostics go to stderr as `file:line:col: error[CODE]: message`; see `docs/errors.md`.
 
+## Demo
+
+`examples/demo/` has an easy, medium and error case for each required phase; see
+`examples/demo/README.md`. Run them all with `sh examples/demo/run_demo.sh`.
+
 ## Tests
 
 ```sh

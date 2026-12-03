@@ -1,0 +1,11 @@
+#usda 1.0
+def Xform "World" {
+  float3[] points = [(0, 0, 0), (1, 2, 3)]
+  uniform bool visible = true
+  def Sphere "Ball" {
+    color3f displayColor = (0, 0, 1)
+    int segments = 16
+    rel material:binding = </World/Mat>
+  }
+  def Material "Mat" { }
+}
