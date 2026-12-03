@@ -30,7 +30,8 @@ each winning value (e.g. `double radius = 3.0 [local: scene.usda]`); add `--json
 
 ## Requirements
 
-Python 3.11+ and the standard library only. Windows users: run `run.sh` from Git Bash or WSL.
+Python 3.11+ (3.10 minimum) and the standard library only. `run.sh` uses the first of `python3`, `python`
+or `py -3` that is new enough. Windows users: run `run.sh` from Git Bash or WSL.
 
 ## Usage
 
@@ -62,7 +63,8 @@ python3 -m unittest discover -s tests -v
 ## Repository layout
 
 ```
-run.sh              required entry point (forwards to python -m miniusd)
+run.sh              required entry point (finds Python, runs run.py)
+run.py              launcher that imports miniusd without PYTHONPATH
 miniusd/            compiler package
 tests/              automated tests
 examples/           sample inputs and reference dumps
