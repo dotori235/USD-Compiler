@@ -20,6 +20,7 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description='miniUSD compiler')
     ap.add_argument('--phase',choices=['lex','parse','sema','ir','flatten'],required=True)
     ap.add_argument('file'); ap.add_argument('-o','--output')
+    ap.add_argument('--json',action='store_true',help='print the ir phase as a JSON Stage dump')
     args=ap.parse_args(argv)
     try:
         try: text=Path(args.file).read_text(encoding='utf-8')
@@ -35,9 +36,10 @@ def main(argv=None):
                 from .semantic import analyze
                 result=dump(analyze(layer,args.file))
             else:
-                from .compose import compose
+                from .compose import compose, format_stage
                 stage=compose(args.file)
-                result=dump(stage) if args.phase=='ir' else flatten(stage)
+                if args.phase=='flatten': result=flatten(stage)
+                else: result=dump(stage) if args.json else format_stage(stage)
         if args.output: Path(args.output).write_text(result.rstrip()+'\n',encoding='utf-8')
         print(result.rstrip()); return 0
     except CompileError as exc:

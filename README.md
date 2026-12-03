@@ -25,8 +25,8 @@ Strength order follows the submitted miniUSD proposal: **local > selected varian
 | Part 1 — Syntax & integration | tokens, lexer, parser, AST, errors, writer, CLI, `run.sh` | Esha Saqib | Initial implementation done |
 | Part 2 — Semantics & composition | type table, semantic analysis, composition, IR | Park Dohyun | Must scope implemented, 15 tests |
 
-All five phases run on `examples/scene.usda`. `--phase ir` still prints the Stage as JSON; a readable IR
-with provenance (`compose.format_stage`) is ready and waits for agreement on the CLI change.
+All five phases run on `examples/scene.usda`. `--phase ir` prints the composed Stage with the origin of
+each winning value (e.g. `double radius = 3.0 [local: scene.usda]`); add `--json` for the full JSON dump.
 
 ## Requirements
 

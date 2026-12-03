@@ -186,6 +186,11 @@ class CompositionTests(unittest.TestCase):
                 status, _, err = run('ir', {'scene.usda': src})
                 self.assertEqual(status, 2, err)
 
+    def test_ir_phase_prints_provenance(self):
+        status, out, err = run('ir', {'scene.usda': SCENE, 'base.usda': BASE, 'ball.usda': BALL})
+        self.assertEqual(status, 0, err)
+        self.assertEqual(out, (EXPECTED / 'scene.ir.txt').read_text())
+
     def test_flatten_output_reparses(self):
         status, out, err = run('flatten', {'scene.usda': SCENE, 'base.usda': BASE, 'ball.usda': BALL})
         self.assertEqual(status, 0, err)
