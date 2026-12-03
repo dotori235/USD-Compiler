@@ -1,0 +1,3 @@
+# Keep LF endings so run.sh and tests behave the same on Windows, macOS and Linux
+* text=auto eol=lf
+*.pdf binary

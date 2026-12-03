@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# macOS / Windows / editors
+__MACOSX/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Compiler outputs from local runs
+flat.usda
+*.flat.usda
+out/

@@ -1,0 +1,295 @@
+{
+  "node": "Layer",
+  "meta": [
+    {
+      "node": "Metadata",
+      "name": "defaultPrim",
+      "value": "World",
+      "location": {
+        "node": "Location",
+        "file": "examples/scene.usda",
+        "line": 2,
+        "col": 3
+      }
+    },
+    {
+      "node": "Metadata",
+      "name": "subLayers",
+      "value": [
+        {
+          "node": "Value",
+          "kind": "asset",
+          "data": "./base.usda",
+          "raw": "@./base.usda@",
+          "location": {
+            "node": "Location",
+            "file": "examples/scene.usda",
+            "line": 2,
+            "col": 38
+          }
+        }
+      ],
+      "location": {
+        "node": "Location",
+        "file": "examples/scene.usda",
+        "line": 2,
+        "col": 25
+      }
+    }
+  ],
+  "prims": [
+    {
+      "node": "PrimSpec",
+      "specifier": "def",
+      "type_name": "Xform",
+      "name": "World",
+      "meta": [],
+      "props": [],
+      "children": [
+        {
+          "node": "PrimSpec",
+          "specifier": "def",
+          "type_name": "Sphere",
+          "name": "Ball",
+          "meta": [
+            {
+              "node": "Metadata",
+              "name": "references",
+              "value": {
+                "node": "Reference",
+                "asset": "./ball.usda",
+                "target": "/Ball",
+                "location": {
+                  "node": "Location",
+                  "file": "examples/scene.usda",
+                  "line": 5,
+                  "col": 18
+                },
+                "target_location": {
+                  "node": "Location",
+                  "file": "examples/scene.usda",
+                  "line": 5,
+                  "col": 31
+                }
+              },
+              "location": {
+                "node": "Location",
+                "file": "examples/scene.usda",
+                "line": 5,
+                "col": 5
+              }
+            },
+            {
+              "node": "Metadata",
+              "name": "variants",
+              "value": [
+                {
+                  "node": "Metadata",
+                  "name": "size",
+                  "value": "large",
+                  "location": {
+                    "node": "Location",
+                    "file": "examples/scene.usda",
+                    "line": 6,
+                    "col": 25
+                  }
+                }
+              ],
+              "location": {
+                "node": "Location",
+                "file": "examples/scene.usda",
+                "line": 6,
+                "col": 5
+              }
+            },
+            {
+              "node": "Metadata",
+              "name": "variantSets",
+              "value": [
+                "size"
+              ],
+              "location": {
+                "node": "Location",
+                "file": "examples/scene.usda",
+                "line": 7,
+                "col": 5
+              }
+            }
+          ],
+          "props": [
+            {
+              "node": "Attribute",
+              "type_name": "double",
+              "name": "radius",
+              "value": {
+                "node": "Value",
+                "kind": "number",
+                "data": 3.0,
+                "raw": "3.0",
+                "location": {
+                  "node": "Location",
+                  "file": "examples/scene.usda",
+                  "line": 9,
+                  "col": 21
+                }
+              },
+              "uniform": false,
+              "location": {
+                "node": "Location",
+                "file": "examples/scene.usda",
+                "line": 9,
+                "col": 5
+              }
+            },
+            {
+              "node": "Relationship",
+              "name": "material:binding",
+              "target": "/World/Mat",
+              "location": {
+                "node": "Location",
+                "file": "examples/scene.usda",
+                "line": 14,
+                "col": 5
+              }
+            }
+          ],
+          "children": [],
+          "variant_sets": [
+            {
+              "node": "VariantSet",
+              "name": "size",
+              "variants": [
+                {
+                  "node": "Variant",
+                  "name": "small",
+                  "body": {
+                    "node": "Body",
+                    "props": [
+                      {
+                        "node": "Attribute",
+                        "type_name": "double",
+                        "name": "radius",
+                        "value": {
+                          "node": "Value",
+                          "kind": "number",
+                          "data": 0.5,
+                          "raw": "0.5",
+                          "location": {
+                            "node": "Location",
+                            "file": "examples/scene.usda",
+                            "line": 11,
+                            "col": 33
+                          }
+                        },
+                        "uniform": false,
+                        "location": {
+                          "node": "Location",
+                          "file": "examples/scene.usda",
+                          "line": 11,
+                          "col": 17
+                        }
+                      }
+                    ],
+                    "children": [],
+                    "variant_sets": []
+                  },
+                  "location": {
+                    "node": "Location",
+                    "file": "examples/scene.usda",
+                    "line": 11,
+                    "col": 7
+                  }
+                },
+                {
+                  "node": "Variant",
+                  "name": "large",
+                  "body": {
+                    "node": "Body",
+                    "props": [
+                      {
+                        "node": "Attribute",
+                        "type_name": "double",
+                        "name": "radius",
+                        "value": {
+                          "node": "Value",
+                          "kind": "number",
+                          "data": 4.0,
+                          "raw": "4.0",
+                          "location": {
+                            "node": "Location",
+                            "file": "examples/scene.usda",
+                            "line": 12,
+                            "col": 33
+                          }
+                        },
+                        "uniform": false,
+                        "location": {
+                          "node": "Location",
+                          "file": "examples/scene.usda",
+                          "line": 12,
+                          "col": 17
+                        }
+                      }
+                    ],
+                    "children": [],
+                    "variant_sets": []
+                  },
+                  "location": {
+                    "node": "Location",
+                    "file": "examples/scene.usda",
+                    "line": 12,
+                    "col": 7
+                  }
+                }
+              ],
+              "location": {
+                "node": "Location",
+                "file": "examples/scene.usda",
+                "line": 10,
+                "col": 5
+              }
+            }
+          ],
+          "location": {
+            "node": "Location",
+            "file": "examples/scene.usda",
+            "line": 4,
+            "col": 3
+          },
+          "path": null
+        },
+        {
+          "node": "PrimSpec",
+          "specifier": "def",
+          "type_name": "Material",
+          "name": "Mat",
+          "meta": [],
+          "props": [],
+          "children": [],
+          "variant_sets": [],
+          "location": {
+            "node": "Location",
+            "file": "examples/scene.usda",
+            "line": 16,
+            "col": 3
+          },
+          "path": null
+        }
+      ],
+      "variant_sets": [],
+      "location": {
+        "node": "Location",
+        "file": "examples/scene.usda",
+        "line": 3,
+        "col": 1
+      },
+      "path": null
+    }
+  ],
+  "location": {
+    "node": "Location",
+    "file": "examples/scene.usda",
+    "line": 1,
+    "col": 1
+  }
+}
