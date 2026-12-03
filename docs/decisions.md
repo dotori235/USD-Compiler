@@ -4,3 +4,13 @@
 - JSON-style string escaping; types and keywords are reserved; numeric lexemes retained for serialization.
 - Optional value/relationship target represented by UNAUTHORED; partner implements weaker authored-value fallback.
 - Exact Stage and semantic/composition API in README.md; confirm before freezing.
+
+## Part 2 decisions
+- Strength order is the submitted one (local > selected variant > reference > subLayer); earlier subLayers are stronger. Real USD (LIVRPS) would put subLayers above variants and references.
+- `origin_kind` records which arc brought a value into the root layer: an opinion that is local inside base.usda shows as `subLayer` in scene.usda.
+- An unauthored declaration (`double r`) never hides a weaker authored value; it is kept only when no source has a value. Same for targetless relationships.
+- A composed prim is `def` if any source is `def`; prims with only `over` opinions stay `over` in the output.
+- Relationship targets inside a referenced subtree are remapped with the subtree; targets outside it are unchanged and validated on the final stage.
+- Variant selection: SEM007 when the set is defined on the same prim (one file is enough), CMP004 when it comes from a reference. Several selections apply in `variantSets` order.
+- `--phase sema` checks the entry file and each dependency file separately; it never merges. Cycles are reported by `--phase ir`.
+- IR provenance shows the file name only (`[local: scene.usda]`); `format_stage` in compose.py prints it.
