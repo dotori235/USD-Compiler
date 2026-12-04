@@ -14,3 +14,7 @@
 - Variant selection: SEM007 when the set is defined on the same prim (one file is enough), CMP004 when it comes from a reference. With several selections, every selected set must be listed in `variantSets`; earlier in that list is stronger (CMP007 otherwise). A single selection needs no order.
 - `--phase sema` checks the entry file and each dependency file separately; it never merges. Cycles are reported by `--phase ir`.
 - IR provenance shows the file name only (`[local: scene.usda]`); `format_stage` in compose.py prints it.
+
+## Syntax: newlines
+- miniUSD ignores newlines; whitespace of any kind separates tokens. Real USDA is stricter: properties, metadata entries and the closing `}` must be separated by newlines, so a one-line prim such as `def Sphere "Ball" { double radius = 2.0 }` is accepted by miniUSD but rejected by Pixar USD. This is a deliberate simplification kept from the submitted proposal, whose examples use the one-line form.
+- Consequence: every file Pixar USD accepts (within the miniUSD feature set) is accepted by miniUSD, but not the reverse. All files in `examples/` except the intentional error cases are written in real USDA layout, and `tests/test_usd_reference.py` checks them against Pixar USD.
