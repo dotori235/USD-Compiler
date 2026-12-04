@@ -33,7 +33,7 @@ class Loader:
         if key in self.cache:
             return self.cache[key]
         try:
-            text = Path(path).read_text(encoding='utf-8')
+            text = Path(path).read_text(encoding='utf-8-sig')
         except (OSError, UnicodeError):
             if location is None:
                 raise CompileError('IO001', path, 1, 1, 'cannot read source')

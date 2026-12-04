@@ -23,7 +23,7 @@ def main(argv=None):
     ap.add_argument('--json',action='store_true',help='print the ir phase as a JSON Stage dump')
     args=ap.parse_args(argv)
     try:
-        try: text=Path(args.file).read_text(encoding='utf-8')
+        try: text=Path(args.file).read_text(encoding='utf-8-sig')
         except (OSError,UnicodeError) as exc: raise CompileError('IO001',args.file,1,1,f'cannot read source: {exc}') from None
         tokens=lex(text,args.file)
         if args.phase=='lex':
