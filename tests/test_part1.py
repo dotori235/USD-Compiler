@@ -1,5 +1,6 @@
 import unittest
 import subprocess
+from runner import COMPILER
 import sys
 import tempfile
 from pathlib import Path
@@ -59,15 +60,15 @@ class FrontendTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             for phase,src,code in [('lex',H,0),('parse',H,0),('ir','',2),('ir','???',2),('parse',H+'def Sphere "B" {',2)]:
                 p=Path(d)/'input.src'; p.write_text(src)
-                r=subprocess.run([str(ROOT/'run.sh'),'--phase',phase,str(p)],capture_output=True,text=True)
+                r=subprocess.run([*COMPILER,'--phase',phase,str(p)],capture_output=True,text=True)
                 self.assertEqual(r.returncode,code,r.stderr)
                 if code==2: self.assertIn('error[',r.stderr); self.assertNotIn('Traceback',r.stderr)
-            r=subprocess.run([str(ROOT/'run.sh'),'--phase','parse',str(Path(d)/'missing.src')],capture_output=True,text=True)
+            r=subprocess.run([*COMPILER,'--phase','parse',str(Path(d)/'missing.src')],capture_output=True,text=True)
             self.assertEqual(r.returncode,2); self.assertIn('IO001',r.stderr)
     def test_deep_nesting(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'deep.src'; p.write_text(H+'def Xform "A" {'*1500+'}'*1500)
-            r=subprocess.run([str(ROOT/'run.sh'),'--phase','parse',str(p)],capture_output=True,text=True)
+            r=subprocess.run([*COMPILER,'--phase','parse',str(p)],capture_output=True,text=True)
             self.assertEqual(r.returncode,2); self.assertIn('PAR004',r.stderr)
 
 if __name__=='__main__': unittest.main()

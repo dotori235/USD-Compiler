@@ -1,5 +1,6 @@
 """Every demo case in examples/demo gives the exit status and error code the demo expects."""
 import subprocess
+from runner import COMPILER
 import unittest
 from pathlib import Path
 
@@ -30,7 +31,7 @@ class DemoTests(unittest.TestCase):
     def test_demo_cases(self):
         for phase, name, status, code in CASES:
             with self.subTest(phase=phase, file=name):
-                r = subprocess.run([str(ROOT / 'run.sh'), '--phase', phase, str(DEMO / name)],
+                r = subprocess.run([*COMPILER, '--phase', phase, str(DEMO / name)],
                                    capture_output=True, text=True)
                 self.assertEqual(r.returncode, status, r.stderr)
                 self.assertNotIn('Traceback', r.stderr)
@@ -40,7 +41,7 @@ class DemoTests(unittest.TestCase):
                     self.assertEqual(r.stderr, '')
 
     def test_medium_ir_explains_radius(self):
-        r = subprocess.run([str(ROOT / 'run.sh'), '--phase', 'ir', str(DEMO / 'ir_medium.usda')],
+        r = subprocess.run([*COMPILER, '--phase', 'ir', str(DEMO / 'ir_medium.usda')],
                            capture_output=True, text=True)
         self.assertIn('double radius = 3.0 [local: ir_medium.usda]', r.stdout)
         self.assertIn('[reference: ir_medium_ball.usda]', r.stdout)

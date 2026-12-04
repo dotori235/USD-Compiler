@@ -3,8 +3,10 @@
 Each error test checks the exit status (2), the error code and the position,
 so docs/errors.md can point at a reproducible case for every code.
 """
+import os
 import subprocess
 import tempfile
+from runner import COMPILER
 import unittest
 from pathlib import Path
 from miniusd.compose import compose, format_stage
@@ -36,15 +38,15 @@ BALL = H + 'def Sphere "Ball" { double radius = 2.0 color3f displayColor = (0, 0
 
 
 def run(phase, files, entry='scene.usda'):
-    """Write `files` into a temp folder and run ./run.sh --phase <phase> <entry>."""
+    """Write `files` into a temp folder and run the compiler: --phase <phase> <entry>."""
     with tempfile.TemporaryDirectory() as d:
         for name, text in files.items():
             path = Path(d) / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
-        r = subprocess.run([str(ROOT / 'run.sh'), '--phase', phase, str(Path(d) / entry)],
+        r = subprocess.run([*COMPILER, '--phase', phase, str(Path(d) / entry)],
                            capture_output=True, text=True)
-        return r.returncode, r.stdout, r.stderr.replace(d + '/', '')
+        return r.returncode, r.stdout, r.stderr.replace(d + os.sep, '').replace(d + '/', '')
 
 
 def stage_of(files, entry='scene.usda'):
@@ -90,6 +92,13 @@ class SemanticTests(unittest.TestCase):
                 self.assertEqual(err.strip().split(': error')[0], 'scene.usda:' + where)
                 self.assertIn(f'error[{code}]', err)
                 self.assertNotIn('Traceback', err)
+
+    def test_utf8_bom_is_accepted(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'bom.usda'
+            path.write_bytes('\ufeff#usda 1.0\ndef Sphere "Ball" { double radius = 1 }\n'.encode('utf-8'))
+            r = subprocess.run([*COMPILER, '--phase', 'ir', str(path)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_sema_checks_dependency_files(self):
         status, _, err = run('sema', {'scene.usda': H + '( subLayers = [@./base.usda@] )',
