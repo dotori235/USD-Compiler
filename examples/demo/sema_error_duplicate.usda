@@ -1,5 +1,12 @@
 #usda 1.0
-def Xform "World" {
-  def Sphere "Ball" { }
-  def Sphere "Ball" { }
+
+def Xform "World"
+{
+    def Sphere "Ball"
+    {
+    }
+
+    def Sphere "Ball"
+    {
+    }
 }

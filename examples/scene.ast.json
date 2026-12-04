@@ -8,8 +8,8 @@
       "location": {
         "node": "Location",
         "file": "examples/scene.usda",
-        "line": 2,
-        "col": 3
+        "line": 3,
+        "col": 5
       }
     },
     {
@@ -24,16 +24,16 @@
           "location": {
             "node": "Location",
             "file": "examples/scene.usda",
-            "line": 2,
-            "col": 38
+            "line": 5,
+            "col": 9
           }
         }
       ],
       "location": {
         "node": "Location",
         "file": "examples/scene.usda",
-        "line": 2,
-        "col": 25
+        "line": 4,
+        "col": 5
       }
     }
   ],
@@ -62,21 +62,21 @@
                 "location": {
                   "node": "Location",
                   "file": "examples/scene.usda",
-                  "line": 5,
-                  "col": 18
+                  "line": 12,
+                  "col": 22
                 },
                 "target_location": {
                   "node": "Location",
                   "file": "examples/scene.usda",
-                  "line": 5,
-                  "col": 31
+                  "line": 12,
+                  "col": 35
                 }
               },
               "location": {
                 "node": "Location",
                 "file": "examples/scene.usda",
-                "line": 5,
-                "col": 5
+                "line": 12,
+                "col": 9
               }
             },
             {
@@ -90,16 +90,16 @@
                   "location": {
                     "node": "Location",
                     "file": "examples/scene.usda",
-                    "line": 6,
-                    "col": 25
+                    "line": 14,
+                    "col": 20
                   }
                 }
               ],
               "location": {
                 "node": "Location",
                 "file": "examples/scene.usda",
-                "line": 6,
-                "col": 5
+                "line": 13,
+                "col": 9
               }
             },
             {
@@ -111,8 +111,8 @@
               "location": {
                 "node": "Location",
                 "file": "examples/scene.usda",
-                "line": 7,
-                "col": 5
+                "line": 16,
+                "col": 9
               }
             }
           ],
@@ -129,16 +129,16 @@
                 "location": {
                   "node": "Location",
                   "file": "examples/scene.usda",
-                  "line": 9,
-                  "col": 21
+                  "line": 19,
+                  "col": 25
                 }
               },
               "uniform": false,
               "location": {
                 "node": "Location",
                 "file": "examples/scene.usda",
-                "line": 9,
-                "col": 5
+                "line": 19,
+                "col": 9
               }
             },
             {
@@ -148,8 +148,8 @@
               "location": {
                 "node": "Location",
                 "file": "examples/scene.usda",
-                "line": 14,
-                "col": 5
+                "line": 20,
+                "col": 9
               }
             }
           ],
@@ -177,7 +177,7 @@
                           "location": {
                             "node": "Location",
                             "file": "examples/scene.usda",
-                            "line": 11,
+                            "line": 24,
                             "col": 33
                           }
                         },
@@ -185,7 +185,7 @@
                         "location": {
                           "node": "Location",
                           "file": "examples/scene.usda",
-                          "line": 11,
+                          "line": 24,
                           "col": 17
                         }
                       }
@@ -196,8 +196,8 @@
                   "location": {
                     "node": "Location",
                     "file": "examples/scene.usda",
-                    "line": 11,
-                    "col": 7
+                    "line": 23,
+                    "col": 13
                   }
                 },
                 {
@@ -218,7 +218,7 @@
                           "location": {
                             "node": "Location",
                             "file": "examples/scene.usda",
-                            "line": 12,
+                            "line": 27,
                             "col": 33
                           }
                         },
@@ -226,7 +226,7 @@
                         "location": {
                           "node": "Location",
                           "file": "examples/scene.usda",
-                          "line": 12,
+                          "line": 27,
                           "col": 17
                         }
                       }
@@ -237,24 +237,24 @@
                   "location": {
                     "node": "Location",
                     "file": "examples/scene.usda",
-                    "line": 12,
-                    "col": 7
+                    "line": 26,
+                    "col": 13
                   }
                 }
               ],
               "location": {
                 "node": "Location",
                 "file": "examples/scene.usda",
-                "line": 10,
-                "col": 5
+                "line": 22,
+                "col": 9
               }
             }
           ],
           "location": {
             "node": "Location",
             "file": "examples/scene.usda",
-            "line": 4,
-            "col": 3
+            "line": 11,
+            "col": 5
           },
           "path": null
         },
@@ -270,8 +270,8 @@
           "location": {
             "node": "Location",
             "file": "examples/scene.usda",
-            "line": 16,
-            "col": 3
+            "line": 32,
+            "col": 5
           },
           "path": null
         }
@@ -280,7 +280,7 @@
       "location": {
         "node": "Location",
         "file": "examples/scene.usda",
-        "line": 3,
+        "line": 9,
         "col": 1
       },
       "path": null

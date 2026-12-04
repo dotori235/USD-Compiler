@@ -1,8 +1,19 @@
 #usda 1.0
-( defaultPrim = "World" )
-def Xform "World" {
-  def Sphere "Ball" ( references = @./ir_medium_ball.usda@</Ball> ) {
-    color3f displayColor = (0.5, -1e-2, 1)
-    rel material:binding = </World/Mat>
-  }
+(
+    defaultPrim = "World"
+)
+
+def Xform "World"
+{
+    def Sphere "Ball" (
+        references = @./ir_medium_ball.usda@</Ball>
+    )
+    {
+        color3f displayColor = (0.5, -1e-2, 1)
+        rel material:binding = </World/Mat>
+    }
+
+    def Material "Mat"
+    {
+    }
 }

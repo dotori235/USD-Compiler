@@ -60,6 +60,12 @@ Diagnostics go to stderr as `file:line:col: error[CODE]: message`; see `docs/err
 python3 -m unittest discover -s tests -v
 ```
 
+Optional cross-check against Pixar's USD library: `pip install usd-core`, then the same command also runs
+`tests/test_usd_reference.py` (skipped when `pxr` is not installed). It checks that every valid example opens in
+Pixar USD, composes to the same values, and that our flattened output opens too.
+
+Note: miniUSD ignores newlines, so it also accepts one-line forms that real USDA rejects; see `docs/decisions.md`.
+
 ## Repository layout
 
 ```

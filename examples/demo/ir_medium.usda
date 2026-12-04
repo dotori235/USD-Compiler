@@ -1,17 +1,35 @@
 #usda 1.0
-( defaultPrim = "World" subLayers = [@./ir_medium_base.usda@] )
-def Xform "World" {
-  def Sphere "Ball" (
-    references = @./ir_medium_ball.usda@</Ball>
-    variants = { string size = "large" }
-    prepend variantSets = "size"
-  ) {
-    double radius = 3.0
-    variantSet "size" = {
-      "small" { double radius = 0.5 }
-      "large" { double radius = 4.0 }
+(
+    defaultPrim = "World"
+    subLayers = [
+        @./ir_medium_base.usda@
+    ]
+)
+
+def Xform "World"
+{
+    def Sphere "Ball" (
+        references = @./ir_medium_ball.usda@</Ball>
+        variants = {
+            string size = "large"
+        }
+        prepend variantSets = "size"
+    )
+    {
+        double radius = 3.0
+        rel material:binding = </World/Mat>
+
+        variantSet "size" = {
+            "small" {
+                double radius = 0.5
+            }
+            "large" {
+                double radius = 4.0
+            }
+        }
     }
-    rel material:binding = </World/Mat>
-  }
-  def Material "Mat" { }
+
+    def Material "Mat"
+    {
+    }
 }
