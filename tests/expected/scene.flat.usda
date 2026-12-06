@@ -1,0 +1,12 @@
+#usda 1.0
+( defaultPrim = "World" )
+def Xform "World" {
+  def Sphere "Ball" {
+    color3f displayColor = (0, 0, 1)
+    double radius = 3.0
+    token visibility = "invisible"
+    rel material:binding = </World/Mat>
+  }
+  def Material "Mat" {
+  }
+}
