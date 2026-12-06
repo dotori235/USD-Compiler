@@ -17,6 +17,6 @@ desktop.ini
 .idea/
 
 # Compiler outputs from local runs
-flat.usda
-*.flat.usda
-out/
+/flat.usda
+/*.flat.usda
+/out/
