@@ -67,6 +67,7 @@ def radius(stage):
 class SemanticTests(unittest.TestCase):
     def test_easy_and_medium_pass(self):
         for files in ({'scene.usda': H + 'def Sphere "Ball" { double radius = 2 }'},
+                      {'scene.usda': H + 'def S "A" { int lo = -2147483648 int hi = 2147483647 double big = 1' + '0' * 300 + ' }'},
                       {'scene.usda': SCENE, 'base.usda': BASE, 'ball.usda': BALL},
                       {'scene.usda': H + 'def Xform "A" { float3[] p = [(1, 2, 3), (4, 5, 6)] '
                                          'uniform bool on = true int n = 3 def Mesh "B" { point3f q = (0, 0, 0) } }'}):
@@ -77,6 +78,9 @@ class SemanticTests(unittest.TestCase):
         cases = [
             ('SEM001', 'def Sphere "B" { double r = "big" }', '2:29'),
             ('SEM001', 'def Sphere "B" { int i = 1.5 }', '2:26'),
+            ('SEM001', 'def Sphere "B" { double r = 1' + '0' * 400 + ' }', '2:29'),
+            ('SEM001', 'def Sphere "B" { float3 p = (1, 2, 1' + '0' * 400 + ') }', '2:36'),
+            ('SEM001', 'def Sphere "B" { int i = 2147483648 }', '2:26'),
             ('SEM002', 'def Sphere "B" { color3f c = (0, 1) }', '2:30'),
             ('SEM003', 'def X "A" {} def X "A" {}', '2:14'),
             ('SEM004', 'def Sphere "B" { double r double r }', '2:27'),

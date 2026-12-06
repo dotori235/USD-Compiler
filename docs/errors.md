@@ -21,7 +21,7 @@ Tests: `tests/test_part2.py` (`test_sema_errors`, `test_ir_errors`). SEM codes a
 
 | Code | Meaning | Trigger |
 |---|---|---|
-| SEM001 | Value does not match the declared type | `double r = "big"`, `int i = 1.5` |
+| SEM001 | Value does not match the declared type, or does not fit it | `double r = "big"`, `int i = 1.5`, `int i = 2147483648`, an integer too large for `double` |
 | SEM002 | Wrong number of vector components | `color3f c = (0, 1)` |
 | SEM003 | Duplicate prim name under the same parent | `def X "A" {} def X "A" {}` |
 | SEM004 | Duplicate property, metadata entry, variant set or variant | `double r double r` |
