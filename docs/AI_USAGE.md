@@ -4,11 +4,30 @@ Both members must review this file before the final push. Record only things tha
 
 ## Part 1 — Esha Saqib
 
-1. ChatGPT assisted with the Part 1 starter implementation, grammar and tests.
-2. Helpful example: generated the shared AST and lexer/parser interfaces and executable test scaffolding.
-3. Actual AI mistake and correction: team to record a verified example during review; do not invent one.
-4. Initial automated tests were generated with AI and executed using unittest. Team must review them, add independent tests and document what was written by hand.
-5. Suggested files to study: lexer.py and parser.py. Each member must actually be able to explain their chosen files line by line before finalizing this document.
+## Part 1 — Esha Saqib
+
+1. **Tools and phases.** ChatGPT (OpenAI, chatgpt.com) was used for:
+   - reviewing the original project proposal and the instructor's demo checklist;
+   - revising the project plan, grammar, compiler architecture, and work division;
+   - generating the initial Part 1 implementation: `tokens.py`, `lexer.py`, `parser.py`, `ast.py`, `stage.py`, `writer.py`, `errors.py`, and `cli.py`;
+   - preparing `run.sh`, the frontend tests (`tests/test_part1.py`), and example input files;
+   - reviewing terminal outputs, identifying errors in the integrated compiler, and understanding the implementation.
+
+2. **Helpful example.** The lexer and recursive-descent parser design. ChatGPT helped translate the miniUSD grammar into parsing functions and generate shared AST and Stage data structures. The lexer preserves the token kind, original text, line number, and column number, while the parser preserves source locations in the AST. This allows subsequent compiler phases to generate consistent error messages with accurate source positions and enables both parts of the compiler to use compatible interfaces.
+
+3. **Actual AI mistakes and corrections** (from this project's history):
+   - **Variant validation.** The initial design suggested checking variant existence during per-file semantic analysis without fully considering variant sets defined in referenced files. This limitation was identified during the project plan review. Variant validation requiring information from external files was moved to composition.
+   - **Newlines in the grammar.** The AI-generated frontend followed the simplified grammar in which newlines were treated as ordinary whitespace. Cross-checking with Pixar USD revealed that some one-line inputs accepted by miniUSD were not accepted by real USDA. The team retained this behavior as a deliberate miniUSD simplification, documented it in `docs/decisions.md`, and updated the examples to use compatible USDA formatting.
+
+4. **Testing methods.**
+   - The initial nine automated frontend tests generated with ChatGPT were executed using `python3 -m unittest discover -s tests -v`. All nine passed.
+   - The lexer and parser were manually tested on simple and complex USDA files to verify token positions, AST nesting, attributes, metadata, references, relationships, subLayers, and variant sets.
+   - Additional invalid input files (`bad.usda`, `empty.usda`, and `garbage.usda`) were created using terminal commands. Their error messages, source positions, and exit codes were checked manually. All returned exit code 2 without a Python traceback.
+   - ChatGPT was used to review the integrated compiler and identify issues involving a missing golden file, numeric overflow, and unsupported nested variant sets. These issues were subsequently addressed by the Part 2 owner.
+   - After integration and the final corrections, the complete test suite was executed on macOS using Python 3.13.9. All 32 tests passed, including both Pixar USD comparison tests using `usd-core`.
+   - The complete demonstration script (`examples/demo/run_demo.sh`) was also executed successfully to verify the output and exit codes of every compiler phase.
+
+5. **Files selected for line-by-line explanation:** `lexer.py`, `parser.py`.
 
 ## Part 2 — Park Dohyun
 
