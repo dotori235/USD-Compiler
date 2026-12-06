@@ -27,6 +27,7 @@ VECTOR_SIZE = {
 }
 
 FLOATING = {'float', 'double'}
+INT_MIN, INT_MAX = -2**31, 2**31 - 1  # USD int is 32-bit
 
 
 def fail(code, value, message):
@@ -49,9 +50,14 @@ def check_scalar(type_name, value):
         fail('SEM001', value, f'expected {type_name}, got {value.kind}')
     if type_name == 'int' and not isinstance(value.data, int):
         fail('SEM001', value, f'expected int, got {value.raw}')
+    if type_name == 'int' and not INT_MIN <= value.data <= INT_MAX:
+        fail('SEM001', value, f'{value.raw} is outside the 32-bit int range')
     if type_name in FLOATING:
         # int -> float promotion; raw text stays as written
-        return Value('number', float(value.data), value.raw, value.location)
+        try:
+            return Value('number', float(value.data), value.raw, value.location)
+        except OverflowError:
+            fail('SEM001', value, f'{value.raw} is too large for {type_name}')
     return value
 
 
