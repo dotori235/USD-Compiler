@@ -27,6 +27,7 @@ Tests: `tests/test_part2.py` (`test_sema_errors`, `test_ir_errors`). SEM codes a
 | SEM004 | Duplicate property, metadata entry, variant set or variant | `double r double r` |
 | SEM005 | Invalid name or path: `def` without a type, non-absolute relationship/reference path, defaultPrim that is not a root prim | `def "B" {}`, `rel r = </3x>` |
 | SEM007 | Selected variant missing from a variant set defined on the same prim | `variants = { string size = "huge" }` |
+| SEM008 | Nested variant set: a `variantSet` directly inside a variant body (not supported in miniUSD) | `variantSet "a" = { "x" { variantSet "b" = { ... } } }` |
 | CMP001 | subLayer or referenced file not found | `subLayers = [@./missing.usda@]` |
 | CMP002 | Reference target prim not found in the referenced file | `references = @ball.usda@</Bowl>` |
 | CMP003 | Relationship target not found on the composed stage | `rel m = </World/Missing>` |

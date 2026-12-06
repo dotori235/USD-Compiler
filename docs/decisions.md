@@ -18,3 +18,4 @@
 ## Syntax: newlines
 - miniUSD ignores newlines; whitespace of any kind separates tokens. Real USDA is stricter: properties, metadata entries and the closing `}` must be separated by newlines, so a one-line prim such as `def Sphere "Ball" { double radius = 2.0 }` is accepted by miniUSD but rejected by Pixar USD. This is a deliberate simplification kept from the submitted proposal, whose examples use the one-line form.
 - Consequence: every file Pixar USD accepts (within the miniUSD feature set) is accepted by miniUSD, but not the reverse. All files in `examples/` except the intentional error cases are written in real USDA layout, and `tests/test_usd_reference.py` checks them against Pixar USD.
+- Nested variant sets (a `variantSet` directly inside a variant body) are rejected with SEM008: the grammar accepts them, but composition only applies variant sets defined on a prim. A child prim inside a variant may still have its own variant set.
