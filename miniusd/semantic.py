@@ -66,7 +66,7 @@ def check_prim(prim, path):
     check_selections(prim)
 
 
-def check_body(props, children, variant_sets, path):
+def check_body(props, children, variant_sets, path, in_variant=False):
     """Properties, child prims and variant sets of one prim (or one variant)."""
     check_duplicate_names(props, 'property')
     for prop in props:
@@ -78,13 +78,17 @@ def check_body(props, children, variant_sets, path):
     check_siblings(children)
     for child in children:
         check_prim(child, path + '/' + child.name)
+    if in_variant and variant_sets:
+        # a variantSet directly inside a variant body: composition does not apply it
+        fail('SEM008', variant_sets[0].location,
+             f'nested variantSet {variant_sets[0].name!r} is not supported in miniUSD')
     check_duplicate_names(variant_sets, 'variantSet')
     for vset in variant_sets:
         check_duplicate_names(vset.variants, f'variant in {vset.name!r}')
         for variant in vset.variants:
             # every variant is checked, not just the selected one
             body = variant.body
-            check_body(body.props, body.children, body.variant_sets, path)
+            check_body(body.props, body.children, body.variant_sets, path, in_variant=True)
 
 
 def check_selections(prim):

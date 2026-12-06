@@ -86,6 +86,7 @@ class SemanticTests(unittest.TestCase):
             ('SEM004', 'def Sphere "B" { double r double r }', '2:27'),
             ('SEM005', 'def "B" {}', '2:1'),
             ('SEM005', 'def S "B" { rel r = </3x> }', '2:13'),
+            ('SEM008', 'def S "P" { variantSet "a" = { "x" { variantSet "b" = { "y" { } } } } }', '2:38'),
             ('SEM007', 'def S "B" ( variants = { string size = "huge" } ) '
                        '{ variantSet "size" = { "small" {} } }', '2:33'),
         ]
@@ -164,6 +165,12 @@ class CompositionTests(unittest.TestCase):
                           'sub/mid.usda': H + '( subLayers = [@../leaf.usda@] )',
                           'leaf.usda': H + 'def S "P" { double r = 9 }'})
         self.assertEqual(stage.root_prims[0].props['r'].origin_kind, 'subLayer')
+
+    def test_child_prim_inside_variant_can_have_its_own_variant_set(self):
+        stage = stage_of({'scene.usda': H + 'def S "P" ( variants = { string a = "x" } ) { variantSet "a" = { "x" { '
+                                            'def S "C" ( variants = { string b = "y" } ) { variantSet "b" = { "y" { double r = 2 } } } } } }'})
+        child = stage.root_prims[0].children[0]
+        self.assertEqual((child.path, child.props['r'].value.data), ('/P/C', 2.0))
 
     def test_variant_set_defined_in_referenced_prim(self):
         stage = stage_of({'scene.usda': H + 'def S "P" ( references = @r.usda@</P> variants = { string v = "b" } ) {}',
