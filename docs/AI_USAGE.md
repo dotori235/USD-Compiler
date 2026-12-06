@@ -4,8 +4,6 @@ Both members must review this file before the final push. Record only things tha
 
 ## Part 1 — Esha Saqib
 
-## Part 1 — Esha Saqib
-
 1. **Tools and phases.** ChatGPT (OpenAI, chatgpt.com) was used for:
    - reviewing the original project proposal and the instructor's demo checklist;
    - revising the project plan, grammar, compiler architecture, and work division;
