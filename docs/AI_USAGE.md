@@ -1,5 +1,4 @@
-# AI usage — working draft (not final)
-
+# AI usage 
 Both members must review this file before the final push. Record only things that actually happened.
 
 ## Part 1 — Esha Saqib
